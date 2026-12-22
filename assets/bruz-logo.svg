@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BRUZ">
 <defs>
- <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08b8ff"/><stop offset=".38" stop-color="#0758ff"/><stop offset="1" stop-color="#00108e"/></linearGradient>
- <linearGradient id="wave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0711a8"/><stop offset=".58" stop-color="#02065e"/><stop offset="1" stop-color="#087cff"/></linearGradient>
- <linearGradient id="lower" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#02065c"/><stop offset=".62" stop-color="#0624d8"/><stop offset="1" stop-color="#0098ff"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#08a5ff"/><stop offset=".52" stop-color="#0878f9"/><stop offset="1" stop-color="#073ee8"/></linearGradient>
+<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#064de8"/><stop offset="1" stop-color="#052dbb"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
-<rect width="512" height="512" rx="58" fill="url(#base)"/>
-<path d="M0 300C74 215 151 197 247 178C354 157 442 140 512 49V300C432 375 346 391 250 413C145 437 61 459 0 512Z" fill="url(#wave)"/>
-<path d="M0 512C72 451 155 435 255 412C355 389 446 367 512 304V512Z" fill="url(#lower)"/>
-<path d="M139 125H286C362 125 395 155 395 199C395 232 374 253 339 266L282 284L341 270C391 258 409 286 409 321C409 366 373 389 309 389H109C126 359 153 336 191 317C231 297 281 287 321 270C350 258 365 246 365 226C365 206 349 193 320 193H190V250L139 282Z" fill="#fff"/>
-<path d="M109 389C91 369 94 341 110 320C131 292 169 275 214 260C252 248 289 240 319 228C340 219 351 208 351 195C351 179 337 170 310 170H139V125H286C362 125 395 155 395 199C395 232 374 253 339 266C304 279 264 286 222 301C169 320 128 347 109 389Z" fill="#fff"/>
+<rect x="52" y="68" width="408" height="360" rx="68" fill="url(#blue)"/>
+<path d="M52 68h408L256 214z" fill="#0879ed"/>
+<path d="M52 112 256 258 460 112v44L256 302 52 156z" fill="#fff"/>
+<path d="M52 156 256 302 460 156v54L256 356 52 210z" fill="url(#deep)"/>
+<path d="M52 68h408L256 214z" fill="url(#shine)"/>
+<path d="M112 409 109 490 205 431 166 408z" fill="#0649df"/>
 </svg>
