@@ -41,7 +41,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 100px;color:var(--muted);
 <div class="buttons"><button class="btn" data-go="apps" data-t="explore">Ilovalarni ko‘rish</button><button class="btn secondary" data-go="about" data-t="learn">BRUZ haqida</button></div>
 </div><div class="hero-visual"><img src="https://www.ntnu.edu/documents/1273117739/1365641153/research%2Bareas%2BNAIL%2Blanguage%2Btech.png/3300f565-43a8-5f4e-3e66-9c6ca6a4621d?t=1742907590431" alt="Raqamli aloqa va texnologiya tasviri"><div class="visual-tag tag-a">BRUZ ECOSYSTEM<small data-t="tagline">Barcha loyihalar bir joyda</small></div><div class="visual-tag tag-b">INNOVATION<small data-t="tagline2">Raqamli kelajak</small></div></div></div></div></section>
 <section class="page" id="page-apps"><div class="wrap content"><div class="section-head"><div class="kicker" data-t="appsKicker">BRUZ EKOTIZIMI</div><h2 data-t="appsTitle">Bizning ilovalar</h2><p class="sub" data-t="appsSub">BRUZ tomonidan ishlab chiqilayotgan raqamli mahsulotlar.</p></div>
-<div class="panel app-card"><img src="assets/bruz-logo.svg" alt="BRUZ ilovasi logotipi"><div><span class="pill">AVAILABLE</span><h3>BRUZ</h3><p class="sub" data-t="bruzDesc">Muloqot va aloqalar uchun BRUZ ilovasi.</p></div><div class="app-action"><a class="btn" href="https://uxbla.github.io/BRUZ-app-2/" target="_blank" rel="noopener" data-t="openApp">Ilovani ochish</a></div></div>
+<div class="panel app-card"><img src="assets/bruz-logo.svg" alt="BRUZ ilovasi logotipi"><div><span class="pill">AVAILABLE</span><h3>BRUZ</h3><p class="sub" data-t="bruzDesc">Muloqot va aloqalar uchun BRUZ ilovasi.</p><p class="sub" style="margin:8px 0 0">Yuklab olingan: <strong id="bruzDownloadCount">…</strong> marta</p></div><div class="app-action"><a class="btn" href="https://uxbla.github.io/BRUZ-app-2/?install=1" target="_blank" rel="noopener">↓ Yuklab olish</a></div></div>
 <div class="panel soon-card"><div><strong data-t="moreApps">Yangi ilovalar</strong><p data-t="soonText">Boshqa BRUZ loyihalari tez orada taqdim etiladi.</p></div><span class="pill" data-t="coming">TEZ ORADA</span></div>
 </div></section>
 <section class="page" id="page-news"><div class="wrap content"><div class="section-head"><div class="kicker" data-t="newsKicker">SO‘NGGI YANGILIKLAR</div><h2 data-t="newsTitle">Yangiliklar</h2><p class="sub" data-t="newsSub">BRUZ kompaniyasi va loyihalaridagi yangiliklar.</p></div><div id="newsContent" class="news-feature panel"><img class="feature-img" src="https://www.yunke.com.cn/images/workPhone/banner.webp" alt="Raqamli aloqa texnologiyasi"><div><span class="pill" data-t="latest">SO‘NGGI YANGILIK</span><h3 style="font-size:22px;margin:14px 0 8px" data-t="newsInitial">BRUZ OFFICIAL platformasi ustida ish boshlandi</h3><p class="sub" data-t="newsInitialText">BRUZ ilovalari va kompaniya yangiliklari uchun yagona rasmiy platforma tayyorlanmoqda.</p></div></div></div></section>
@@ -96,4 +96,16 @@ $("#addNews").onclick=()=>{let title=$("#newsTitle").value.trim(),desc=$("#newsD
 $("#adminNews").onclick=e=>{let b=e.target.closest("[data-delete]");if(!b)return;news.splice(Number(b.dataset.delete),1);localStorage.setItem("bruz_news_v2",JSON.stringify(news));renderNews();renderAdminList();toast(t("deleted"))};
 let taps=0,timer;document.querySelector(".brand").addEventListener("click",e=>{e.preventDefault();taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1400);if(taps>=5){taps=0;openAdmin()}else go("home")});
 applyTheme();renderLanguages();applyLang();if(location.hash&&document.querySelector("#page-"+location.hash.slice(1)))go(location.hash.slice(1));
+</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script id="bruz-download-counter">
+(function(){
+ const out=document.getElementById('bruzDownloadCount');if(!out)return;
+ const config={apiKey:"AIzaSyBpm5ZYCr2ilzscLTns1g-Xpp2X9pezRGg",authDomain:"bruz-2.firebaseapp.com",projectId:"bruz-2",storageBucket:"bruz-2.firebasestorage.app",messagingSenderId:"346926368033",appId:"1:346926368033:web:fd5d57553a18e59a032a60"};
+ try{
+  if(!firebase.apps.length)firebase.initializeApp(config);
+  firebase.firestore().collection('appMetrics').doc('downloads').onSnapshot(s=>{out.textContent=s.exists?Number((s.data()||{}).count||0).toLocaleString('uz-UZ'):'0'},()=>{out.textContent='—'});
+ }catch(e){out.textContent='—'}
+})();
 </script></body></html>
