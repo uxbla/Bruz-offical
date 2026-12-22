@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#07105e"/><stop offset=".52" stop-color="#0739ed"/><stop offset="1" stop-color="#0796f5"/></linearGradient></defs>
-<rect width="512" height="512" rx="92" fill="url(#bg)"/>
-<text x="256" y="382" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="365" font-weight="800" fill="#fff">B</text>
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08b8ff"/><stop offset=".38" stop-color="#0758ff"/><stop offset="1" stop-color="#00108e"/></linearGradient>
+ <linearGradient id="wave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0711a8"/><stop offset=".58" stop-color="#02065e"/><stop offset="1" stop-color="#087cff"/></linearGradient>
+ <linearGradient id="lower" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#02065c"/><stop offset=".62" stop-color="#0624d8"/><stop offset="1" stop-color="#0098ff"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="58" fill="url(#base)"/>
+<path d="M0 300C74 215 151 197 247 178C354 157 442 140 512 49V300C432 375 346 391 250 413C145 437 61 459 0 512Z" fill="url(#wave)"/>
+<path d="M0 512C72 451 155 435 255 412C355 389 446 367 512 304V512Z" fill="url(#lower)"/>
+<path d="M139 125H286C362 125 395 155 395 199C395 232 374 253 339 266L282 284L341 270C391 258 409 286 409 321C409 366 373 389 309 389H109C126 359 153 336 191 317C231 297 281 287 321 270C350 258 365 246 365 226C365 206 349 193 320 193H190V250L139 282Z" fill="#fff"/>
+<path d="M109 389C91 369 94 341 110 320C131 292 169 275 214 260C252 248 289 240 319 228C340 219 351 208 351 195C351 179 337 170 310 170H139V125H286C362 125 395 155 395 199C395 232 374 253 339 266C304 279 264 286 222 301C169 320 128 347 109 389Z" fill="#fff"/>
 </svg>
